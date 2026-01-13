@@ -27,8 +27,10 @@ const AnimatedRoutes = () => {
 function App() {
   return (
     <Router>
-      <Navbar />
-      <AnimatedRoutes />
+      <div style={{ transformStyle: 'preserve-3d', minHeight: '100vh' }}>
+        <Navbar />
+        <AnimatedRoutes />
+      </div>
     </Router>
   );
 }

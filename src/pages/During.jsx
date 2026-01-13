@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import TiltCard from '../components/TiltCard';
+import FloatingParticles from '../components/FloatingParticles';
+import { FlaskConical, Users, TrendingUp, Target } from 'lucide-react';
 
 const During = () => {
     const navigate = useNavigate();
@@ -9,7 +12,7 @@ const During = () => {
     const experiences = [
         {
             id: 1,
-            icon: '🔬',
+            icon: FlaskConical,
             title: 'Real Projects',
             subtitle: 'Hands-on Experience',
             description: 'Worked on production-level projects that impact real users. Learned how theory translates to practice in a global pharmaceutical company.',
@@ -17,7 +20,7 @@ const During = () => {
         },
         {
             id: 2,
-            icon: '👥',
+            icon: Users,
             title: 'Team Collaboration',
             subtitle: 'Cross-functional Work',
             description: 'Collaborated with diverse teams across departments. Discovered that communication is as vital as technical skills.',
@@ -25,7 +28,7 @@ const During = () => {
         },
         {
             id: 3,
-            icon: '📈',
+            icon: TrendingUp,
             title: 'Professional Growth',
             subtitle: 'Skill Development',
             description: 'Received mentorship from industry experts. Developed both hard and soft skills essential for career success.',
@@ -33,7 +36,7 @@ const During = () => {
         },
         {
             id: 4,
-            icon: '🎯',
+            icon: Target,
             title: 'Problem Solving',
             subtitle: 'Critical Thinking',
             description: 'Tackled complex challenges with creative solutions. Learned to break down problems and approach them systematically.',
@@ -43,139 +46,201 @@ const During = () => {
 
     return (
         <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="page-container"
+            initial={{ opacity: 0, scale: 1.2 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            transition={{ duration: 0.8, ease: [0.6, 0.05, 0.01, 0.9] }}
+            className="page-container perspective-container"
             style={{
-                background: 'linear-gradient(135deg, #830051 0%, #5c0039 100%)',
-                color: 'white',
+                background: 'radial-gradient(ellipse at center, #2d0a3e 0%, #0a0a0f 100%)',
             }}
         >
-            <div style={{ maxWidth: '1100px', width: '100%' }}>
+            <FloatingParticles />
+
+            <div style={{ maxWidth: '1200px', width: '100%', transformStyle: 'preserve-3d' }}>
                 <motion.div
-                    initial={{ y: -20, opacity: 0 }}
+                    initial={{ y: -30, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.3 }}
                     style={{ textAlign: 'center', marginBottom: '3rem' }}
                 >
                     <span
                         style={{
                             display: 'inline-block',
-                            padding: '0.5rem 1.5rem',
-                            background: 'rgba(255, 199, 44, 0.2)',
+                            padding: '0.6rem 1.8rem',
+                            background: 'rgba(255, 199, 44, 0.15)',
                             color: '#ffc72c',
                             borderRadius: '50px',
                             fontSize: '0.9rem',
-                            fontWeight: 600,
+                            fontWeight: 700,
                             marginBottom: '1rem',
+                            border: '1px solid rgba(255, 199, 44, 0.3)',
+                            backdropFilter: 'blur(10px)',
                         }}
                     >
-                        Phase 02
+                        PHASE 02
                     </span>
-                    <h2 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)' }}>During AstraZeneca</h2>
-                    <p style={{ opacity: 0.8, marginTop: '0.5rem' }}>The transformation in action</p>
+                    <h2 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 900 }}>
+                        During AstraZeneca
+                    </h2>
+                    <p style={{ color: 'rgba(255, 255, 255, 0.6)', marginTop: '0.5rem' }}>
+                        The transformation in action
+                    </p>
                 </motion.div>
 
                 <div
                     style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
                         gap: '1.5rem',
                         marginBottom: '3rem',
+                        transformStyle: 'preserve-3d',
                     }}
                 >
-                    {experiences.map((exp, i) => (
-                        <motion.div
-                            key={exp.id}
-                            initial={{ y: 50, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            transition={{ delay: i * 0.1 + 0.3 }}
-                            whileHover={{ y: -10 }}
-                            onClick={() => setActiveCard(activeCard === exp.id ? null : exp.id)}
-                            style={{
-                                background: 'rgba(255, 255, 255, 0.1)',
-                                backdropFilter: 'blur(10px)',
-                                borderRadius: '20px',
-                                padding: '2rem',
-                                cursor: 'pointer',
-                                border: activeCard === exp.id ? `2px solid ${exp.color}` : '2px solid transparent',
-                                transition: 'border 0.3s ease',
-                            }}
-                        >
-                            <div
-                                style={{
-                                    width: '60px',
-                                    height: '60px',
-                                    borderRadius: '15px',
-                                    background: exp.color,
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    fontSize: '1.8rem',
-                                    marginBottom: '1.5rem',
-                                }}
-                            >
-                                {exp.icon}
-                            </div>
-                            <h3 style={{ marginBottom: '0.25rem' }}>{exp.title}</h3>
-                            <p style={{ fontSize: '0.85rem', opacity: 0.7, marginBottom: '1rem' }}>{exp.subtitle}</p>
+                    {experiences.map((exp, i) => {
+                        const Icon = exp.icon;
+                        const isActive = activeCard === exp.id;
 
-                            <AnimatePresence>
-                                {activeCard === exp.id && (
-                                    <motion.p
-                                        initial={{ height: 0, opacity: 0 }}
-                                        animate={{ height: 'auto', opacity: 1 }}
-                                        exit={{ height: 0, opacity: 0 }}
-                                        style={{ fontSize: '0.9rem', lineHeight: 1.6, overflow: 'hidden' }}
+                        return (
+                            <TiltCard key={exp.id} tiltAmount={isActive ? 5 : 12}>
+                                <motion.div
+                                    initial={{ y: 50, opacity: 0, rotateX: -20 }}
+                                    animate={{ y: 0, opacity: 1, rotateX: 0 }}
+                                    transition={{ delay: 0.4 + i * 0.1, duration: 0.6 }}
+                                    whileHover={{ y: -10 }}
+                                    onClick={() => setActiveCard(isActive ? null : exp.id)}
+                                    className="glass-strong"
+                                    style={{
+                                        padding: '2rem',
+                                        cursor: 'pointer',
+                                        border: isActive ? `2px solid ${exp.color}` : '2px solid transparent',
+                                        transition: 'border 0.3s ease',
+                                        height: '100%',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                    }}
+                                >
+                                    <div
+                                        style={{
+                                            width: '70px',
+                                            height: '70px',
+                                            borderRadius: '20px',
+                                            background: `linear-gradient(135deg, ${exp.color}, ${exp.color}dd)`,
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            marginBottom: '1.5rem',
+                                            boxShadow: `0 10px 30px ${exp.color}66`,
+                                            transform: 'translateZ(20px)',
+                                        }}
                                     >
-                                        {exp.description}
-                                    </motion.p>
-                                )}
-                            </AnimatePresence>
+                                        <Icon size={32} color="white" strokeWidth={2.5} />
+                                    </div>
 
-                            <motion.span
-                                animate={{ rotate: activeCard === exp.id ? 180 : 0 }}
-                                style={{ display: 'inline-block', marginTop: '1rem', opacity: 0.5 }}
-                            >
-                                ▼
-                            </motion.span>
-                        </motion.div>
-                    ))}
+                                    <h3 style={{ marginBottom: '0.4rem', fontSize: '1.3rem' }}>{exp.title}</h3>
+                                    <p
+                                        style={{
+                                            fontSize: '0.85rem',
+                                            color: 'rgba(255, 255, 255, 0.5)',
+                                            marginBottom: '1rem',
+                                        }}
+                                    >
+                                        {exp.subtitle}
+                                    </p>
+
+                                    <AnimatePresence>
+                                        {isActive && (
+                                            <motion.p
+                                                initial={{ height: 0, opacity: 0 }}
+                                                animate={{ height: 'auto', opacity: 1 }}
+                                                exit={{ height: 0, opacity: 0 }}
+                                                transition={{ duration: 0.3 }}
+                                                style={{
+                                                    fontSize: '0.95rem',
+                                                    lineHeight: 1.6,
+                                                    color: 'rgba(255, 255, 255, 0.8)',
+                                                    overflow: 'hidden',
+                                                }}
+                                            >
+                                                {exp.description}
+                                            </motion.p>
+                                        )}
+                                    </AnimatePresence>
+
+                                    <motion.div
+                                        animate={{ rotate: isActive ? 180 : 0 }}
+                                        style={{
+                                            marginTop: 'auto',
+                                            paddingTop: '1rem',
+                                            color: exp.color,
+                                            fontWeight: 600,
+                                            fontSize: '0.9rem',
+                                        }}
+                                    >
+                                        {isActive ? '▲ Less' : '▼ More'}
+                                    </motion.div>
+                                </motion.div>
+                            </TiltCard>
+                        );
+                    })}
                 </div>
 
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1 }}
-                    className="glass-dark"
-                    style={{
-                        padding: '2rem',
-                        textAlign: 'center',
-                        marginBottom: '2rem',
-                    }}
-                >
-                    <h3 style={{ marginBottom: '1rem', color: '#ffc72c' }}>💡 Key Takeaway</h3>
-                    <p style={{ maxWidth: '600px', margin: '0 auto', lineHeight: 1.7 }}>
-                        "This internship wasn't just about gaining skills—it was about discovering my potential
-                        and understanding what it means to contribute to something bigger than myself."
-                    </p>
-                </motion.div>
+                <TiltCard tiltAmount={6}>
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.9 }}
+                        className="glass-strong"
+                        style={{
+                            padding: '2.5rem',
+                            textAlign: 'center',
+                            marginBottom: '2rem',
+                            position: 'relative',
+                            overflow: 'hidden',
+                        }}
+                    >
+                        <div
+                            style={{
+                                position: 'absolute',
+                                top: '50%',
+                                left: '50%',
+                                transform: 'translate(-50%, -50%)',
+                                width: '400px',
+                                height: '400px',
+                                background: 'radial-gradient(circle, rgba(255, 199, 44, 0.15) 0%, transparent 70%)',
+                                filter: 'blur(40px)',
+                                pointerEvents: 'none',
+                            }}
+                        />
+                        <h3 style={{ marginBottom: '1rem', color: '#ffc72c', fontSize: '1.5rem', fontWeight: 700 }}>
+                            💡 Key Takeaway
+                        </h3>
+                        <p style={{ maxWidth: '700px', margin: '0 auto', lineHeight: 1.7, fontSize: '1.05rem' }}>
+                            "This internship wasn't just about gaining skills—it was about discovering my potential
+                            and understanding what it means to contribute to something bigger than myself."
+                        </p>
+                    </motion.div>
+                </TiltCard>
 
                 <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1.3 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.1 }}
                     style={{ textAlign: 'center' }}
                 >
                     <motion.button
-                        whileHover={{ scale: 1.05 }}
+                        whileHover={{
+                            scale: 1.05,
+                            translateZ: 15,
+                            boxShadow: '0 20px 40px rgba(0, 212, 170, 0.4)',
+                        }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => navigate('/after')}
                         style={{
-                            background: '#ffc72c',
-                            color: '#830051',
+                            background: 'linear-gradient(135deg, #00d4aa, #00f0c0)',
+                            color: '#0a0a0f',
                             fontWeight: 700,
-                            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.2)',
+                            boxShadow: '0 10px 30px rgba(0, 212, 170, 0.3)',
                         }}
                     >
                         See The Results →
